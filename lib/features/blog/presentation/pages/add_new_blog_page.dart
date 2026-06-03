@@ -6,16 +6,14 @@ import 'package:blog_app_flutter/core/theme/app_pallete.dart';
 import 'package:blog_app_flutter/core/utils/pick_image.dart';
 import 'package:blog_app_flutter/core/utils/show_snack_bar.dart';
 import 'package:blog_app_flutter/features/blog/presentation/bloc/blog_bloc.dart';
-import 'package:blog_app_flutter/features/blog/presentation/pages/blog_page.dart';
 import 'package:blog_app_flutter/features/blog/presentation/widgets/blog_editor.dart';
 import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 class AddNewBlogPage extends StatefulWidget {
-  static route() =>
-      MaterialPageRoute(builder: (context) => const AddNewBlogPage());
 
   const AddNewBlogPage({super.key});
 
@@ -51,8 +49,9 @@ class _AddNewBlogPageState extends State<AddNewBlogPage> {
     if (formKey.currentState!.validate() &&
         image != null &&
         selectedTopics.isNotEmpty) {
-      final posterId =
-          (context.read<AppUserBloc>().state as AppUserLoggedIn).user.id; // was AppUserCubit
+      final posterId = (context.read<AppUserBloc>().state as AppUserLoggedIn)
+          .user
+          .id; // was AppUserCubit
 
       context.read<BlogBloc>().add(
         BlogUpload(
@@ -82,21 +81,18 @@ class _AddNewBlogPageState extends State<AddNewBlogPage> {
       ),
       body: BlocConsumer<BlogBloc, BlogState>(
         listener: (context, state) {
-          if( state is BlogFailure) {
+          if (state is BlogFailure) {
             showSnackBar(context, state.message);
-          }else if (state is BlogUploadSuccess) {
+          } else if (state is BlogUploadSuccess) {
             showSnackBar(context, 'Blog uploaded successfully!');
-            Navigator.pushAndRemoveUntil(
-              context,
-              BlogPage.route(),
-              (route) => false,
-            );
+            // pop (not go) so the awaiting push in BlogPage completes and refetches.
+            context.pop();
           }
         },
         builder: (context, state) {
-            if ( state is BlogLoading){
-              return const Loader();
-            }
+          if (state is BlogLoading) {
+            return const Loader();
+          }
 
           return SingleChildScrollView(
             child: Padding(

@@ -36,7 +36,7 @@ class BlogBloc extends Bloc<BlogEvent, BlogState> {
   }
 
   void _onBlogUpload(BlogUpload event, Emitter<BlogState> emit) async {
-    emit(BlogLoading());
+    // emit(BlogLoading());
     final res = await _uploadBlog(
       UploadBlogParams(
         posterId: event.posterId,

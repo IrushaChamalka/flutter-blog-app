@@ -6,11 +6,6 @@ import 'package:blog_app_flutter/features/blog/domain/entity/blog.dart';
 import 'package:flutter/material.dart';
 
 class BlogViewerPage extends StatelessWidget {
-  static route(Blog blog) => MaterialPageRoute(
-        builder: (context) => BlogViewerPage(
-          blog: blog,
-        ),
-      );
   final Blog blog;
   const BlogViewerPage({
     super.key,

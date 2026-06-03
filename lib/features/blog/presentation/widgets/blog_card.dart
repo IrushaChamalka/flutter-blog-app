@@ -1,8 +1,9 @@
 
+import 'package:blog_app_flutter/core/router/app_route_constants.dart';
 import 'package:blog_app_flutter/core/utils/calculate_reading_time.dart';
 import 'package:blog_app_flutter/features/blog/domain/entity/blog.dart';
-import 'package:blog_app_flutter/features/blog/presentation/pages/blog_viewer_page.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 class BlogCard extends StatelessWidget {
   final Blog blog;
@@ -17,7 +18,7 @@ class BlogCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
-        Navigator.push(context, BlogViewerPage.route(blog));
+        context.push(AppRoutes.blogView, extra: blog);
       },
       child: Container(
         height: 200,

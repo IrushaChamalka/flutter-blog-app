@@ -2,17 +2,13 @@ import 'package:blog_app_flutter/core/common/widgets/loader.dart';
 import 'package:blog_app_flutter/core/theme/app_pallete.dart';
 import 'package:blog_app_flutter/core/utils/show_snack_bar.dart';
 import 'package:blog_app_flutter/features/auth/presentation/bloc/auth_bloc.dart';
-import 'package:blog_app_flutter/features/auth/presentation/pages/login_page.dart';
 import 'package:blog_app_flutter/features/auth/presentation/widgets/auth_field.dart';
 import 'package:blog_app_flutter/features/auth/presentation/widgets/auth_gradient_button.dart';
-import 'package:blog_app_flutter/features/blog/presentation/pages/blog_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 class SignUpPage extends StatefulWidget {
-  static MaterialPageRoute route() =>
-      MaterialPageRoute(builder: (context) => const SignUpPage());
-
   const SignUpPage({super.key});
 
   @override
@@ -44,12 +40,6 @@ class _SignUpPageState extends State<SignUpPage> {
           listener: (context, state) {
             if (state is AuthFailure) {
               showSnackBar(context, state.message);
-            } else if (state is AuthSuccess) {
-              Navigator.pushAndRemoveUntil(
-                context,
-                BlogPage.route(),
-                (route) => false,
-              );
             }
           },
           builder: (context, state) {
@@ -93,7 +83,7 @@ class _SignUpPageState extends State<SignUpPage> {
                   const SizedBox(height: 20),
                   GestureDetector(
                     onTap: () {
-                      Navigator.push(context, LoginPage.route());
+                      context.pop();
                     },
                     child: RichText(
                       text: TextSpan(

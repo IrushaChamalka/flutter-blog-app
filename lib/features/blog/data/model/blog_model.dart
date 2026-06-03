@@ -1,7 +1,7 @@
 import 'package:blog_app_flutter/features/blog/domain/entity/blog.dart';
 
 class BlogModel extends Blog {
-  BlogModel({
+  const BlogModel({
     required super.id,
     required super.posterId,
     required super.title,

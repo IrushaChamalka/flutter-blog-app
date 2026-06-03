@@ -122,7 +122,7 @@ class _AddNewBlogPageState extends State<AddNewBlogPage> {
                                 radius: const Radius.circular(10),
                                 strokeCap: StrokeCap.round,
                               ),
-                              child: Container(
+                              child: SizedBox(
                                 height: 200,
                                 width: double.infinity,
                                 child: Column(

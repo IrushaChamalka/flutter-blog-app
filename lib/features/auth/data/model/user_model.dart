@@ -1,7 +1,7 @@
 import 'package:blog_app_flutter/core/common/entity/user.dart';
 
 class UserModel extends User {
-  UserModel({required super.id, required super.email, required super.name});
+  const UserModel({required super.id, required super.email, required super.name});
 
 
   factory UserModel.fromJson(Map<String,dynamic> map) {

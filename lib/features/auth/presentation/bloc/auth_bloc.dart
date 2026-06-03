@@ -5,6 +5,7 @@ import 'package:blog_app_flutter/features/auth/domain/usecases/current_user.dart
 import 'package:blog_app_flutter/features/auth/domain/usecases/user_login.dart';
 import 'package:blog_app_flutter/features/auth/domain/usecases/user_logout.dart';
 import 'package:blog_app_flutter/features/auth/domain/usecases/user_signup.dart';
+import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 

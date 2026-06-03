@@ -1,6 +1,6 @@
-// ignore_for_file: public_member_api_docs, sort_constructors_first
+import 'package:equatable/equatable.dart';
 
-class Blog {
+class Blog extends Equatable {
   final String id;
   final String posterId;
   final String title;
@@ -9,7 +9,7 @@ class Blog {
   final List<String> topics;
   final DateTime createdAt;
   final String? posterName;
-  Blog({
+  const Blog({
     required this.id,
     required this.posterId,
     required this.title,
@@ -20,4 +20,14 @@ class Blog {
     this.posterName,
   });
 
+  @override
+  List<Object?> get props => [
+    id,
+    posterId,
+    title,
+    content,
+    imageUrl,
+    topics,
+    createdAt,
+  ];
 }

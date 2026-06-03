@@ -4,6 +4,7 @@ import 'package:blog_app_flutter/core/usecase/usecase.dart';
 import 'package:blog_app_flutter/features/blog/domain/entity/blog.dart';
 import 'package:blog_app_flutter/features/blog/domain/entity/get_all_blogs.dart';
 import 'package:blog_app_flutter/features/blog/domain/usecases/upload_blog.dart';
+import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 

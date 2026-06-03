@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:blog_app_flutter/core/common/Cubit/app_user/app_user_cubit.dart';
+import 'package:blog_app_flutter/core/common/bloc/app_user/app_user_bloc.dart'; // was AppUserCubit
 import 'package:blog_app_flutter/core/common/widgets/loader.dart';
 import 'package:blog_app_flutter/core/theme/app_pallete.dart';
 import 'package:blog_app_flutter/core/utils/pick_image.dart';
@@ -52,7 +52,7 @@ class _AddNewBlogPageState extends State<AddNewBlogPage> {
         image != null &&
         selectedTopics.isNotEmpty) {
       final posterId =
-          (context.read<AppUserCubit>().state as AppUserLoggedIn).user.id;
+          (context.read<AppUserBloc>().state as AppUserLoggedIn).user.id; // was AppUserCubit
 
       context.read<BlogBloc>().add(
         BlogUpload(

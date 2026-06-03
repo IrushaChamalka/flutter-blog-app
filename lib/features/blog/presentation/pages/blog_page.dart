@@ -1,4 +1,4 @@
-import 'package:blog_app_flutter/core/common/Cubit/app_user/app_user_cubit.dart';
+import 'package:blog_app_flutter/core/common/bloc/app_user/app_user_bloc.dart'; // was AppUserCubit
 import 'package:blog_app_flutter/core/common/widgets/loader.dart';
 import 'package:blog_app_flutter/core/theme/app_pallete.dart';
 import 'package:blog_app_flutter/core/utils/show_snack_bar.dart';
@@ -28,7 +28,7 @@ class _BlogPageState extends State<BlogPage> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocListener<AppUserCubit, AppUserState>(
+    return BlocListener<AppUserBloc, AppUserState>( // was AppUserCubit
       listener: (context, state) {
         if (state is AppUserInitial) {
           Navigator.pushAndRemoveUntil(

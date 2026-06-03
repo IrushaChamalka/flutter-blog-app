@@ -1,4 +1,4 @@
-import 'package:blog_app_flutter/core/common/Cubit/app_user/app_user_cubit.dart';
+import 'package:blog_app_flutter/core/common/bloc/app_user/app_user_bloc.dart'; // was AppUserCubit
 import 'package:blog_app_flutter/core/usecase/usecase.dart';
 import 'package:blog_app_flutter/core/common/entity/user.dart';
 import 'package:blog_app_flutter/features/auth/domain/usecases/current_user.dart';
@@ -16,19 +16,19 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   final UserLogin _userLogin;
   final CurrentUser _currentUser;
   final UserLogout _userLogout;
-  final AppUserCubit _appUserCubit;
+  final AppUserBloc _appUserBloc; // was AppUserCubit
 
   AuthBloc({
     required UserSignUp userSignUp,
     required UserLogin userLogin,
     required CurrentUser currentUser,
     required UserLogout userLogout,
-    required AppUserCubit appUserCubit,
+    required AppUserBloc appUserBloc, // was AppUserCubit
   }) : _userSignUp = userSignUp,
        _userLogin = userLogin,
        _currentUser = currentUser,
        _userLogout = userLogout,
-       _appUserCubit = appUserCubit,
+       _appUserBloc = appUserBloc,
        super(AuthInitial()) {
     on<AuthEvent>((_, emit) => emit(AuthLoading()));
     on<AuthSignUp>(_onAuthSignUp);
@@ -79,13 +79,13 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     final res = await _userLogout(NoParams());
 
     res.fold((l) => emit(AuthFailure(l.message)), (_) {
-      _appUserCubit.updateUser(null);
+      _appUserBloc.add(AppUserUpdate(null)); // was _appUserCubit.updateUser(null)
       emit(AuthInitial());
     });
   }
 
   void _emitAuthSuccess(User user, Emitter<AuthState> emit) {
-    _appUserCubit.updateUser(user);
+    _appUserBloc.add(AppUserUpdate(user)); // was _appUserCubit.updateUser(user)
     emit(AuthSuccess(user));
   }
 }

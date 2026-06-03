@@ -1,4 +1,4 @@
-import 'package:blog_app_flutter/core/common/Cubit/app_user/app_user_cubit.dart';
+import 'package:blog_app_flutter/core/common/bloc/app_user/app_user_bloc.dart'; // was AppUserCubit
 import 'package:blog_app_flutter/core/network/internet_connection.dart';
 import 'package:blog_app_flutter/core/secrets/app_secrets.dart';
 import 'package:blog_app_flutter/features/auth/data/datasources/auth_remote_datasource.dart';
@@ -30,7 +30,7 @@ Future<void> initDependencies() async {
   );
 
   servicesLocator.registerLazySingleton(() => supabase.client);
-  servicesLocator.registerLazySingleton(() => AppUserCubit());
+  servicesLocator.registerLazySingleton(() => AppUserBloc()); // was AppUserCubit
   servicesLocator.registerFactory(() => InternetConnection());
   // core
   servicesLocator.registerFactory<ConnectionChecker>(
@@ -63,7 +63,7 @@ void _initAuth() {
         userLogin: servicesLocator(),
         currentUser: servicesLocator(),
         userLogout: servicesLocator(),
-        appUserCubit: servicesLocator(),
+        appUserBloc: servicesLocator(), // was appUserCubit
       ),
     );
 }

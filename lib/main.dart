@@ -1,4 +1,4 @@
-import 'package:blog_app_flutter/core/common/Cubit/app_user/app_user_cubit.dart';
+import 'package:blog_app_flutter/core/common/bloc/app_user/app_user_bloc.dart'; // was AppUserCubit
 import 'package:blog_app_flutter/core/theme/theme.dart';
 import 'package:blog_app_flutter/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:blog_app_flutter/features/auth/presentation/pages/login_page.dart';
@@ -16,7 +16,7 @@ void main() async {
     MultiBlocProvider(
       providers: [
         BlocProvider(create: (_) => servicesLocator<AuthBloc>()),
-        BlocProvider(create: (_) => servicesLocator<AppUserCubit>()),
+        BlocProvider(create: (_) => servicesLocator<AppUserBloc>()), // was AppUserCubit
         BlocProvider(create: (_) => servicesLocator<BlogBloc>()),
       ],
       child: const MyApp(),
@@ -44,7 +44,7 @@ class _MyAppState extends State<MyApp> {
       debugShowCheckedModeBanner: false,
       title: 'Blog App',
       theme: AppTheme.darkTheme,
-      home: BlocSelector<AppUserCubit, AppUserState, bool>(
+      home: BlocSelector<AppUserBloc, AppUserState, bool>( // was AppUserCubit
         selector: (state) {
           return state is AppUserLoggedIn;
         },

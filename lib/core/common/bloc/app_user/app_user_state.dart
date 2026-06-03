@@ -1,4 +1,4 @@
-part of 'app_user_cubit.dart';
+part of 'app_user_bloc.dart';
 
 @immutable
 sealed class AppUserState {}
